@@ -15,16 +15,15 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Lab L1 · 67100479')),
+      appBar: AppBar(title: const Text('Lab L1 done · 67100479')),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-           const Icon(Icons.person, size: 96),
-           const Text('Danich Khawngam - 67100479'),
-           Text('Likes: $_likes'),
-           FilledButton(onPressed: _like, child: const Text('Like')
-           ),
+            const Icon(Icons.person, size: 96),
+            const Text('Danich Khawngam - 67100479'),
+            Text('Likes: $_likes'),
+            FilledButton(onPressed: _like, child: const Text('Like')),
           ],
         ),
       ),
