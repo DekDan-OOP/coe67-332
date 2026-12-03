@@ -19,8 +19,9 @@ const landscape = Size(844, 390);
 
 void main() {
   group('screen (Steps 3-5)', () {
-    testWidgets('portrait: title with Lab L2, average, three cards stacked',
-        (tester) async {
+    testWidgets('portrait: title with Lab L2, average, three cards stacked', (
+      tester,
+    ) async {
       await pumpAt(tester, portrait);
       expect(find.textContaining('Lab L2'), findsOneWidget);
       expect(find.text('Average: 71.3 · B'), findsOneWidget);
@@ -54,8 +55,11 @@ void main() {
       await pumpAt(tester, landscape);
       final name = find.textContaining('Supitcha');
       final card = find.ancestor(of: name, matching: find.byType(Card));
-      expect(tester.getRect(card).contains(tester.getBottomRight(name)), isTrue);
+      expect(
+        tester.getRect(card).contains(tester.getBottomRight(name)),
+        isTrue,
+      );
       expect(tester.takeException(), isNull);
     });
-  }, skip: 'TODO(Step 5): remove this skip when the layout is finished');
+  });
 }
