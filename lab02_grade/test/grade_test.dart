@@ -38,26 +38,35 @@ void main() {
       expect(() => gradeFor(-1), throwsRangeError);
       expect(() => gradeFor(100.5), throwsRangeError);
     });
-  }, skip: 'TODO(Step 1): remove this skip when gradeFor() is written');
+  });
 
-  group('Student and average (Step 2)', () {
-    test('displayName is the nickname when there is one', () {
-      const s = Student(name: 'Somchai Jaidee', nickname: 'Chai', score: 79.5);
-      expect(s.displayName, 'Chai');
-      expect(s.grade, 'B+');
-    });
+  group(
+    'Student and average (Step 2)',
+    () {
+      test('displayName is the nickname when there is one', () {
+        const s = Student(
+          name: 'Somchai Jaidee',
+          nickname: 'Chai',
+          score: 79.5,
+        );
+        expect(s.displayName, 'Chai');
+        expect(s.grade, 'B+');
+      });
 
-    test('displayName falls back to the name when nickname is null', () {
-      const s = Student(name: 'Nok Srisuk', score: 85);
-      expect(s.displayName, 'Nok Srisuk');
-      expect(s.grade, 'A');
-    });
+      test('displayName falls back to the name when nickname is null', () {
+        const s = Student(name: 'Nok Srisuk', score: 85);
+        expect(s.displayName, 'Nok Srisuk');
+        expect(s.grade, 'A');
+      });
 
-    test('average of 80 and 70 is 75; an empty list gives 0', () {
-      const a = Student(name: 'A', score: 80);
-      const b = Student(name: 'B', score: 70);
-      expect(average([a, b]), 75);
-      expect(average([]), 0);
-    });
-  }, skip: 'TODO(Step 2): remove this skip when Student and average() are written');
+      test('average of 80 and 70 is 75; an empty list gives 0', () {
+        const a = Student(name: 'A', score: 80);
+        const b = Student(name: 'B', score: 70);
+        expect(average([a, b]), 75);
+        expect(average([]), 0);
+      });
+    },
+    skip:
+        'TODO(Step 2): remove this skip when Student and average() are written',
+  );
 }
