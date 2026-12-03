@@ -38,7 +38,7 @@ void main() {
       expect(() => gradeFor(-1), throwsRangeError);
       expect(() => gradeFor(100.5), throwsRangeError);
     });
-  });
+  }, );
 
   group(
     'Student and average (Step 2)',
