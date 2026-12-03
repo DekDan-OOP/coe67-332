@@ -66,7 +66,6 @@ void main() {
         expect(average([]), 0);
       });
     },
-    skip:
-        'TODO(Step 2): remove this skip when Student and average() are written',
+   
   );
 }
