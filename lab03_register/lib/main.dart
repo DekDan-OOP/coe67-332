@@ -43,13 +43,20 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
-  // TODO(Step 5): write _register():
-  //   1. if (!_formKey.currentState!.validate()) return;
-  //   2. read name and id with .text.trim()
-  //   3. setState(() => _count++);
-  //   4. show SnackBar(content: Text('Registered: $name ($id)'))
-  //   5. clear the four controllers
-  // Then delete the `skip:` in test/register_page_test.dart.
+  void _register() {
+    if (!_formKey.currentState!.validate()) return;
+    final name = _name.text.trim();
+    final id = _id.text.trim();
+    setState(() => _count++);
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Registered: $name ($id)')));
+    for (final c in [_name, _id, _email, _year]) {
+      c.clear();
+    }
+  }
+
+  // and in build(): onPressed: _register,
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +79,7 @@ class _RegisterPageState extends State<RegisterPage> {
               decoration: const InputDecoration(labelText: 'Student ID'),
               validator: validateStudentId,
             ),
-            TextFormField( 
+            TextFormField(
               controller: _email,
               decoration: const InputDecoration(labelText: 'Email'),
               validator: validateEmail,
@@ -83,10 +90,7 @@ class _RegisterPageState extends State<RegisterPage> {
               validator: validateYear,
             ),
             const SizedBox(height: 16),
-            FilledButton( 
-              onPressed: () => _formKey.currentState!.validate(),
-              child: const Text('Register'),
-            ),
+            FilledButton(onPressed: _register, child: const Text('Register')),
             const SizedBox(height: 16),
             Text('Registered: $_count'),
           ],
