@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// TODO(Step 4): Add `import '../models/task.dart';`
 import '../models/task.dart';
 
 /// S2: type a title, press Enter, pop a new Task back to Home.
@@ -10,7 +9,6 @@ class AddScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO(Step 4): Return a Scaffold with
     return Scaffold(
       appBar: AppBar(title: const Text('Add · 67100479')),
       body: TextField(

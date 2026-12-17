@@ -38,10 +38,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO(Step 3): Return a Scaffold with
     return Scaffold(
       appBar: AppBar(title: const Text('Lab L4 · 67100479')), // your student ID
-      body: ListView(children: [
+      body: ListView(
+        children: [
           for (final t in _tasks)
             ListTile(
               title: Text(t.title),
@@ -51,13 +51,10 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
 
-      // TODO(Step 5): Add to the Scaffold a floatingActionButton:
       floatingActionButton: FloatingActionButton(
         onPressed: _openAdd,
         child: const Icon(Icons.add),
       ),
     );
-    // TODO(Step 7): Replace the ListTile with one that also has
-    //   subtitle: Text(t.status) and onTap: () => _openDetail(t).
   }
 }
