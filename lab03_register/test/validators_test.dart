@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lab03_register/validators.dart';
+import 'package:lab03_register/67100479_L3_validators.dart';
 
-// Unit tests for lib/validators.dart: one test per acceptance-criteria rule.
+// Unit tests for lib/67100479_L3_validators.dart: one test per acceptance-criteria rule.
 // Each group is skipped until you finish its step: delete the `skip:` part of
 // a group when the TODO it names is done, then run `flutter test`.
 void main() {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lab03_register/main.dart';
+import 'package:lab03_register/67100479_L3_main.dart';
 
 // Widget tests: the acceptance criteria AC1–AC6, as the user sees them.
 // The group is skipped until Step 5: delete the `skip:` part, then run

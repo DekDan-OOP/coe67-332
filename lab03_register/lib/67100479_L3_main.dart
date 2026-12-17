@@ -5,7 +5,7 @@
 //     invalid: red messages under the fields
 //     valid:   setState(_count++), SnackBar 'Registered: <name> (<id>)', clear
 import 'package:flutter/material.dart';
-import 'package:lab03_register/validators.dart';
+import 'package:lab03_register/67100479_L3_validators.dart';
 
 // TODO(Step 4): import 'validators.dart';
 
