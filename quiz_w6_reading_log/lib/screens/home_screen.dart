@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (done == true) {
       setState(() {
         book.finished = true;
-      }); 
+      });
     }
   }
 
@@ -96,8 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Icon(
                                 book.finished
                                     ? Icons.check_circle
-                                    : Icons.radio_button_unchecked,
-                                color: book.finished ? Colors.green : null,
+                                    : Icons.menu_book,
                               ),
                             ],
                           ),

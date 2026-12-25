@@ -43,6 +43,7 @@ class _AddScreenState extends State<AddScreen> {
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -50,7 +51,6 @@ class _AddScreenState extends State<AddScreen> {
                 controller: _titleController,
                 decoration: const InputDecoration(
                   labelText: 'ชื่อหนังสือ',
-                  border: OutlineInputBorder(),
                 ),
                 validator: validateTitle,
               ),
@@ -59,14 +59,18 @@ class _AddScreenState extends State<AddScreen> {
                 controller: _pagesController,
                 decoration: const InputDecoration(
                   labelText: 'จำนวนหน้า',
-                  border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.number,
                 validator: validatePages,
               ),
               const SizedBox(height: 24),
-              ElevatedButton(
+              FilledButton(
                 onPressed: _save,
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF00605B),
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(48),
+                ),
                 child: const Text('บันทึก'),
               ),
             ],
