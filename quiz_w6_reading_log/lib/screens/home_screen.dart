@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../config.dart';
+import '../models/book.dart';
+import 'add_screen.dart';
+import 'detail_screen.dart';
 
 /// Home: shows the reading log.
 /// TODO(P1) AppBar title contains studentId · empty-state text when the list is empty
@@ -17,11 +20,98 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final List<Book> _books = [];
+
+  Future<void> _openAdd() async {
+    final newBook = await Navigator.push<Book>(
+      context,
+      MaterialPageRoute(builder: (_) => const AddScreen()),
+    );
+    if (!mounted) return;
+    if (newBook != null) {
+      setState(() {
+        _books.add(newBook);
+      });
+    }
+  }
+
+  Future<void> _openDetail(int index) async {
+    final book = _books[index];
+    final done = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => DetailScreen(book: book)),
+    );
+    if (!mounted) return;
+    if (done == true) {
+      setState(() {
+        book.finished = true;
+      }); 
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final doneCount = _books.where((b) => b.finished).length;
+
     return Scaffold(
       appBar: AppBar(title: const Text('บันทึกการอ่าน · $studentId')),
-      body: const Center(child: Text('TODO: Home')),
+      body: _books.isEmpty
+          ? const Center(child: Text('ยังไม่มีหนังสือ กด + เพื่อเพิ่ม'))
+          : Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    'อ่านจบ $doneCount/${_books.length} เล่ม',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: _books.length,
+                    itemBuilder: (context, index) {
+                      final book = _books[index];
+                      return InkWell(
+                        onTap: () => _openDetail(index),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: [
+                              CircleAvatar(child: Text('${book.pages}')),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  book.title,
+                                  style: TextStyle(
+                                    decoration: book.finished
+                                        ? TextDecoration.lineThrough
+                                        : null,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                book.finished
+                                    ? Icons.check_circle
+                                    : Icons.radio_button_unchecked,
+                                color: book.finished ? Colors.green : null,
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _openAdd,
+        child: const Icon(Icons.add),
+      ),
     );
   }
 }
